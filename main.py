@@ -14,9 +14,15 @@ TEXT = (
     "BROTHER'S TEXTS? CALL ME, I MADE SOUP. -MOM\n"
 )
 
-assert 1 <= len(TEXT) <= 120
-assert TEXT.count("\n") == 1 and TEXT.endswith("\n")
-assert "http" not in TEXT
+def validate(text: str) -> str:
+    """Gate mirror: one line, 1-120 characters, no link."""
+    assert 1 <= len(text) <= 120
+    assert text.count("\n") == 1 and text.endswith("\n")
+    assert "http" not in text
+    return text
+
+
+TEXT = validate(TEXT)
 
 
 def main() -> None:
